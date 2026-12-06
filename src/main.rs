@@ -21,6 +21,7 @@ use std::{
 use tokio::{sync::Semaphore, task::JoinHandle, time::timeout};
 use tokio_postgres::{types::ToSql, IsolationLevel, NoTls};
 
+const MAX_CONCURRENT: usize = 8;
 const MAX_BYTES: usize = 16 * 1024 * 1024;
 const MAX_ROWS: usize = 100_000;
 
@@ -241,8 +242,7 @@ async fn invalid(State(app): State<Arc<App>>) -> Response {
     Failure::Invalid.response(&app.request_id())
 }
 
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     if std::env::args().nth(1).as_deref() == Some("--healthcheck") {
         let release = std::env::var("SOIL_DATA_RELEASE").ok();
         return runtime::probe(
@@ -252,6 +252,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         )
         .map_err(|_| "Soil service is not ready".into());
     }
+    // Probes exit above without constructing a scheduler. Bound server threads
+    // independently of the host CPU count and leave PID headroom for DNS.
+    let workers = std::thread::available_parallelism()?
+        .get()
+        .min(MAX_CONCURRENT);
+    tokio::runtime::Builder::new_multi_thread()
+        .worker_threads(workers)
+        .max_blocking_threads(MAX_CONCURRENT)
+        .enable_all()
+        .build()?
+        .block_on(serve())
+}
+
+async fn serve() -> Result<(), Box<dyn std::error::Error>> {
     let code_revision = std::env::var("CODE_REVISION")?;
     if code_revision.len() != 40
         || !code_revision
@@ -263,7 +277,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app = Arc::new(App {
         database_url: runtime::database_url()?,
         code_revision,
-        slots: Semaphore::new(8),
+        slots: Semaphore::new(MAX_CONCURRENT),
         counter: AtomicU64::new(0),
         instance: std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)?

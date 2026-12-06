@@ -571,3 +571,16 @@ Forest activation is complete: operator-approved WEPPpy PR #675 is merged; all f
 shared consumers have mirror-first settings. Four normal-queue RQ jobs validate both
 datasets and 152 exact-reference prepared soils. Source/configuration backups and
 unrelated shared work are preserved. See artifacts/forest/activation for receipts.
+
+## Forest probe task exhaustion, 2026-12-06
+
+Progress: preserve the failed source-selection event, isolate the executable probe
+under the deployed PID limit, then correct runtime initialization. Validate real
+database reads, release pinning, and the affected watershed's soil inputs.
+
+Discovery: the 49-task server shared its 128 slots with two surviving probe
+processes (34 and 45 tasks). A request worker logged OS error 11 while attempting
+to create a Tokio worker. Restarting only the API restored pinned metadata.
+
+Decision: keep the existing PID and memory caps, database, release, and probe
+deadline. Measure tasks during a normal executable probe before changing code.
