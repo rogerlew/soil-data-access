@@ -571,3 +571,33 @@ Forest activation is complete: operator-approved WEPPpy PR #675 is merged; all f
 shared consumers have mirror-first settings. Four normal-queue RQ jobs validate both
 datasets and 152 exact-reference prepared soils. Source/configuration backups and
 unrelated shared work are preserved. See artifacts/forest/activation for receipts.
+
+## Forest probe task exhaustion, 2026-12-06
+
+Progress: preserve the failed source-selection event, isolate the executable probe
+under the deployed PID limit, then correct runtime initialization. Validate real
+database reads, release pinning, and the affected watershed's soil inputs.
+
+Discovery: the 49-task server shared its 128 slots with two surviving probe
+processes (34 and 45 tasks). A request worker logged OS error 11 while attempting
+to create a Tokio worker. Restarting only the API restored pinned metadata.
+
+Decision: keep the existing PID and memory caps, database, release, and probe
+deadline. Measure tasks during a normal executable probe before changing code.
+
+Outcome: the shipped executable started 49 tasks on an ordinary successful
+health check. The corrected executable started one task for each tested outcome
+and rejected a mismatched release. The process check is in
+`scripts/verify_probe_process.py`. The isolated runtime suite reproduced all
+five cache fixtures and passed overload, deadline, release-switch and recovery
+checks. See `artifacts/runtime/compose-validation.json` for its scope and trace.
+
+Forest replaced only the API. Five successive Docker checks passed, and the
+observed peak through watershed recovery was 16 of 128 tasks. A cold-cache
+comparison from the RQ worker matched all 480 records across the five tables.
+The original RQ job then completed using the mirror on its first attempt. All
+28 soil files passed the WEPPpy horizon check and carried the selected release
+in their provenance. The soil summary contained 37 rows. See
+`artifacts/forest/probe-recovery-20261206.json` for per-table digests. The
+original reason two probe processes lingered and the cause of the external
+USDA deadline remain undetermined.

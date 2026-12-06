@@ -210,3 +210,11 @@ full SDA compatibility without evidence.
 26-query syntax probe and parser maintenance breadth. The [local runtime stack](runtime-dependencies.md) is now pinned and implemented. Rust sqlparser parses the tested SQL Server spatial intersection
 expression that GoSQLX rejects. Neither parser translates semantics or enforces
 query safety; PostgreSQL/PostGIS parity and resource containment remain gates.
+
+## Readiness process on Linux
+
+The installed `soil-data-access --healthcheck` uses one task, including on hosts
+with many CPUs. Its three-second loopback probe checks the active release through
+the same metadata and database path as a client. An unavailable or mismatched
+release must still fail. The server must leave room under the shipped 128-task
+limit for probes, database hostname resolution, and the eight admitted operations.

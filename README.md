@@ -119,3 +119,12 @@ see the [official import contract](docs/official-import-contract.md).
 
 Code and documentation use the [MIT License](LICENSE). USDA data attribution and
 third-party component licenses remain independent; MIT does not relicense them.
+
+### Checking readiness under a PID limit
+
+The executable's `--healthcheck` checks the expected release with one OS thread.
+The server uses up to eight async worker threads and up to eight blocking threads.
+To repeat the Linux process regression with the compiled executable, run
+`python3 scripts/verify_probe_process.py /path/to/soil-data-access` in a fresh
+network namespace with loopback enabled and port 8080 free. It checks the
+process task count during a successful request and a release mismatch.
