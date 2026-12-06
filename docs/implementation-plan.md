@@ -584,3 +584,20 @@ to create a Tokio worker. Restarting only the API restored pinned metadata.
 
 Decision: keep the existing PID and memory caps, database, release, and probe
 deadline. Measure tasks during a normal executable probe before changing code.
+
+Outcome: the shipped executable started 49 tasks on an ordinary successful
+health check. The corrected executable started one task for each tested outcome
+and rejected a mismatched release. The process check is in
+`scripts/verify_probe_process.py`. The isolated runtime suite reproduced all
+five cache fixtures and passed overload, deadline, release-switch and recovery
+checks. See `artifacts/runtime/compose-validation.json` for its scope and trace.
+
+Forest replaced only the API. Five successive Docker checks passed, and the
+observed peak through watershed recovery was 16 of 128 tasks. A cold-cache
+comparison from the RQ worker matched all 480 records across the five tables.
+The original RQ job then completed using the mirror on its first attempt. All
+28 soil files passed the WEPPpy horizon check and carried the selected release
+in their provenance. The soil summary contained 37 rows. See
+`artifacts/forest/probe-recovery-20261206.json` for per-table digests. The
+original reason two probe processes lingered and the cause of the external
+USDA deadline remain undetermined.

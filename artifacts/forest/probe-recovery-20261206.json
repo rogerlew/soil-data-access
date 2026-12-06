@@ -1,0 +1,47 @@
+{
+  "scope": "Forest API incident and one affected SSURGO watershed, 2026-12-06 UTC",
+  "source_revision": "3b339c4a0cf44124e3a8d7f2b3a65abf7e925121",
+  "original_revision": "9d09f7ff3bca5d243075763055155c721d84b065",
+  "pids_limit": 128,
+  "incident_process_tasks": [
+    49,
+    34,
+    45
+  ],
+  "probe_tasks_before": 49,
+  "probe_tasks_after": 1,
+  "post_repair_observed_cgroup_peak": 16,
+  "post_repair_consecutive_probe_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "supplier_release": "forest-us-ssurgo-20261001-statsgo2-20161013-v1",
+  "supplier_attempts": 1,
+  "exact_pre_and_post_cache_rows_and_sha256": {
+    "chfrags": [
+      54,
+      "847feed4c5853d19a16ad34300ed2f4b76be751c304688336e77dc5d628e79e8"
+    ],
+    "chorizon": [
+      184,
+      "56e9cbab82fd43c2cef43c3663d0ee3e53cb7c4dad3e54d74cd78f721efe4d6a"
+    ],
+    "chtexturegrp": [
+      184,
+      "9c80abe97033e8ad483b9e592167fcb66c18e4d1f38872a456d2433cec74dc93"
+    ],
+    "component": [
+      54,
+      "5333e2ea82251c0b7a625489eab2c42c11ccb498a7094c3063a95a992a07a36b"
+    ],
+    "corestrictions": [
+      4,
+      "609b8c9b72545f2ca4f9758029732064330ee5956af19a395c8294530726bb50"
+    ]
+  },
+  "soil_files_with_matching_provenance": 28,
+  "soils_parquet_rows": 37
+}
