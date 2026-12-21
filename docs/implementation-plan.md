@@ -23,6 +23,8 @@ still deployment prerequisites.
 
 ## Progress
 
+- [x] (2026-12-21 UTC) Measure PostgreSQL and pgrust with increasing request sizes on isolated copies of the national import. See [large-request study](large-request-study.md).
+
 - [x] (2026-11-18) Incident recovery: national SSURGO and STATSGO2 active on forest; 22,073,263 imported rows; staged/HTTP parity for both datasets; cavernous-oxygen rebuilt with 32 verified prepared soils; 152 canary inputs match references. See docs/nationwide-recovery-plan.md and artifacts/national.
 
 
@@ -87,6 +89,10 @@ which manages Talos/Kubernetes; do not assume those nodes run Docker Compose.
 
 ## Surprises & Discoveries
 
+2026-12-21 UTC. PostgreSQL switched to parallel scans in sampled 4,096-key
+component and restriction plans. Disabling parallel query in the isolated
+stack helped concurrent throughput but slowed single-client component reads.
+
 The recovered SDA service uses an empty string for some component `geomdesc`
 values stored as null in the mirror. Both paths yield null in the WEPPpy cache.
 For two SSURGO keys, the raw rows agree and incomplete ordering yields different
@@ -149,6 +155,11 @@ had none; the collector now rejects that condition before opening SQLite. See
 docs/corpus-snapshot-contract.md for the incident and regression coverage.
 
 ## Decision Log
+
+2026-12-21 UTC. Retain the large-request report, charts and measurements.
+Keep PostgreSQL/PostGIS as the sole supported database stack. The operator
+chose to exclude the AGPL-licensed pgrust engine from the project. The
+evaluation used separate containers with the same API image and source snapshot.
 
 2026-11-20 UTC: Use matching USDA survey versions and timestamps for this bounded
 comparison. Retain the observed duplicate order and cache selections for review.
@@ -431,6 +442,11 @@ recovery guarantee. Retain a tested prior local release once deployed. Do not
 remove persistent volumes as routine cleanup.
 
 ## Outcomes & Retrospective
+
+2026-12-21 UTC. The [45 paired conditions](large-request-study.md) produced
+matching responses in 2,880 timed requests. pgrust missed the prespecified
+breadth of improvement. Keep the existing PostgreSQL defaults. All comparison
+stacks used disposable storage and were removed after the study.
 
 2026-11-20 UTC: Twelve sampled map units had the same validity decisions across
 legacy SDA, bounded SDA XML and mirror JSON. All eleven valid mirror base soils

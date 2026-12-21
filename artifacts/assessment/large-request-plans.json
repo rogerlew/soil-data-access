@@ -1,0 +1,2992 @@
+{
+  "postgres": [
+    {
+      "family": "component",
+      "keys": 1,
+      "form_sha256": "fe86f844b989ca8782eec85e023868c9f19eaa5620c1e19e689e5931be0aa82d",
+      "Planning Time": 1.442,
+      "Execution Time": 0.314,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 6,
+        "Actual Rows": 2,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 5,
+        "Shared Read Blocks": 8,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plan Rows": 6,
+            "Actual Rows": 2,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 5,
+            "Shared Read Blocks": 8,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "component_lookup",
+                "Relation Name": "component",
+                "Plan Rows": 6,
+                "Actual Rows": 2,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 5,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "muaggatt_unique",
+                "Relation Name": "muaggatt",
+                "Plan Rows": 1,
+                "Actual Rows": 1,
+                "Actual Loops": 2,
+                "Shared Hit Blocks": 5,
+                "Shared Read Blocks": 3,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "component",
+      "keys": 100,
+      "form_sha256": "19566c1b9428a866715cba2c90d1701f517c16a00dc6f1cbb0c3aa3b27ad57df",
+      "Planning Time": 1.675,
+      "Execution Time": 8.247,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 610,
+        "Actual Rows": 348,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 1504,
+        "Shared Read Blocks": 394,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plan Rows": 610,
+            "Actual Rows": 348,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 1504,
+            "Shared Read Blocks": 394,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "component_lookup",
+                "Relation Name": "component",
+                "Plan Rows": 610,
+                "Actual Rows": 348,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 248,
+                "Shared Read Blocks": 258,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "muaggatt_unique",
+                "Relation Name": "muaggatt",
+                "Plan Rows": 1,
+                "Actual Rows": 1,
+                "Actual Loops": 348,
+                "Shared Hit Blocks": 1256,
+                "Shared Read Blocks": 136,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "component",
+      "keys": 512,
+      "form_sha256": "d344083facd870b4c7c52b6f5ef3098b8ea1a1823c6e28fca4afb8451a5c2b6d",
+      "Planning Time": 1.834,
+      "Execution Time": 62.701,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 2604,
+        "Actual Rows": 2073,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 14891,
+        "Shared Read Blocks": 938,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Plan Rows": 2604,
+            "Actual Rows": 2073,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 14891,
+            "Shared Read Blocks": 938,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Workers Planned": 2,
+            "Workers Launched": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Plan Rows": 1302,
+                "Actual Rows": 691,
+                "Actual Loops": 3,
+                "Shared Hit Blocks": 14891,
+                "Shared Read Blocks": 938,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Sort Method": "quicksort",
+                "Sort Space Used": 337,
+                "Sort Space Type": "Memory",
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Join Type": "Inner",
+                    "Plan Rows": 1302,
+                    "Actual Rows": 691,
+                    "Actual Loops": 3,
+                    "Shared Hit Blocks": 14875,
+                    "Shared Read Blocks": 938,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Relation Name": "muaggatt",
+                        "Plan Rows": 142218,
+                        "Actual Rows": 113775,
+                        "Actual Loops": 3,
+                        "Rows Removed by Filter": 0,
+                        "Shared Hit Blocks": 7936,
+                        "Shared Read Blocks": 16,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Plan Rows": 3125,
+                        "Actual Rows": 2073,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 6877,
+                        "Shared Read Blocks": 922,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "component_lookup",
+                            "Relation Name": "component",
+                            "Plan Rows": 3125,
+                            "Actual Rows": 2073,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 6877,
+                            "Shared Read Blocks": 922,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "component",
+      "keys": 1024,
+      "form_sha256": "75a641a3f79d27bf8b4d7d2a2515f5c5fc4a50b89125c35df5601be10b2f7939",
+      "Planning Time": 2.585,
+      "Execution Time": 79.875,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 5208,
+        "Actual Rows": 4048,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 21581,
+        "Shared Read Blocks": 1787,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Plan Rows": 5208,
+            "Actual Rows": 4048,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 21581,
+            "Shared Read Blocks": 1787,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Workers Planned": 2,
+            "Workers Launched": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Plan Rows": 2604,
+                "Actual Rows": 1349,
+                "Actual Loops": 3,
+                "Shared Hit Blocks": 21581,
+                "Shared Read Blocks": 1787,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Sort Method": "quicksort",
+                "Sort Space Used": 581,
+                "Sort Space Type": "Memory",
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Join Type": "Inner",
+                    "Plan Rows": 2604,
+                    "Actual Rows": 1349,
+                    "Actual Loops": 3,
+                    "Shared Hit Blocks": 21565,
+                    "Shared Read Blocks": 1787,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Relation Name": "muaggatt",
+                        "Plan Rows": 142218,
+                        "Actual Rows": 113775,
+                        "Actual Loops": 3,
+                        "Rows Removed by Filter": 0,
+                        "Shared Hit Blocks": 7952,
+                        "Shared Read Blocks": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Plan Rows": 6249,
+                        "Actual Rows": 4048,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 13551,
+                        "Shared Read Blocks": 1787,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "component_lookup",
+                            "Relation Name": "component",
+                            "Plan Rows": 6249,
+                            "Actual Rows": 4048,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 13551,
+                            "Shared Read Blocks": 1787,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "component",
+      "keys": 2048,
+      "form_sha256": "31e88f4370a01102220e563cac391008f553f9582d6a246971b1885d3d6f86a5",
+      "Planning Time": 3.637,
+      "Execution Time": 106.442,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 10416,
+        "Actual Rows": 7970,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 34129,
+        "Shared Read Blocks": 3684,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Plan Rows": 10416,
+            "Actual Rows": 7970,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 34129,
+            "Shared Read Blocks": 3684,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Workers Planned": 2,
+            "Workers Launched": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Plan Rows": 5208,
+                "Actual Rows": 2657,
+                "Actual Loops": 3,
+                "Shared Hit Blocks": 34129,
+                "Shared Read Blocks": 3684,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Sort Method": "quicksort",
+                "Sort Space Used": 1074,
+                "Sort Space Type": "Memory",
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Join Type": "Inner",
+                    "Plan Rows": 5208,
+                    "Actual Rows": 2657,
+                    "Actual Loops": 3,
+                    "Shared Hit Blocks": 34113,
+                    "Shared Read Blocks": 3684,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Relation Name": "muaggatt",
+                        "Plan Rows": 142218,
+                        "Actual Rows": 113775,
+                        "Actual Loops": 3,
+                        "Rows Removed by Filter": 0,
+                        "Shared Hit Blocks": 7952,
+                        "Shared Read Blocks": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Plan Rows": 12498,
+                        "Actual Rows": 7970,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 26099,
+                        "Shared Read Blocks": 3684,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "component_lookup",
+                            "Relation Name": "component",
+                            "Plan Rows": 12498,
+                            "Actual Rows": 7970,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 26099,
+                            "Shared Read Blocks": 3684,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "component",
+      "keys": 4096,
+      "form_sha256": "352d0e61d379e86801ea12e48c2fb0b27602a9dec47274353e2fdba8f79366c5",
+      "Planning Time": 5.597,
+      "Execution Time": 182.452,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 20830,
+        "Actual Rows": 15825,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 13933,
+        "Shared Read Blocks": 30299,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Plan Rows": 20830,
+            "Actual Rows": 15825,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 13933,
+            "Shared Read Blocks": 30299,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Workers Planned": 2,
+            "Workers Launched": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Plan Rows": 10415,
+                "Actual Rows": 5275,
+                "Actual Loops": 3,
+                "Shared Hit Blocks": 13933,
+                "Shared Read Blocks": 30299,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Sort Method": "quicksort",
+                "Sort Space Used": 2277,
+                "Sort Space Type": "Memory",
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Join Type": "Inner",
+                    "Plan Rows": 10415,
+                    "Actual Rows": 5275,
+                    "Actual Loops": 3,
+                    "Shared Hit Blocks": 13819,
+                    "Shared Read Blocks": 30299,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Relation Name": "muaggatt",
+                        "Plan Rows": 142218,
+                        "Actual Rows": 113775,
+                        "Actual Loops": 3,
+                        "Rows Removed by Filter": 0,
+                        "Shared Hit Blocks": 7952,
+                        "Shared Read Blocks": 0,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Plan Rows": 10415,
+                        "Actual Rows": 5275,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 5805,
+                        "Shared Read Blocks": 30299,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "component",
+                            "Plan Rows": 10415,
+                            "Actual Rows": 5275,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 430903,
+                            "Shared Hit Blocks": 5805,
+                            "Shared Read Blocks": 30299,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "chorizon",
+      "keys": 1,
+      "form_sha256": "7eb9150a7e8bfe8d0feb850542a1737eae0e6d436709360fe469e88862a2d980",
+      "Planning Time": 1.036,
+      "Execution Time": 0.381,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 12,
+        "Actual Rows": 3,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 5,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chorizon_lookup",
+            "Relation Name": "chorizon",
+            "Plan Rows": 12,
+            "Actual Rows": 3,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 5,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chorizon",
+      "keys": 100,
+      "form_sha256": "3816b0fbb94a5807402ba551c6aa0ccdda627f659673a944d5950e6622d0574c",
+      "Planning Time": 1.002,
+      "Execution Time": 3.822,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1231,
+        "Actual Rows": 335,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 199,
+        "Shared Read Blocks": 286,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chorizon_lookup",
+            "Relation Name": "chorizon",
+            "Plan Rows": 1231,
+            "Actual Rows": 335,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 199,
+            "Shared Read Blocks": 286,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chorizon",
+      "keys": 512,
+      "form_sha256": "9e893d17a5e9a89443c5cfd2aaee18ffaa59dba044746f3155dcb7a0a00a2864",
+      "Planning Time": 1.536,
+      "Execution Time": 17.912,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 6302,
+        "Actual Rows": 1608,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 1455,
+        "Shared Read Blocks": 1006,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chorizon_lookup",
+            "Relation Name": "chorizon",
+            "Plan Rows": 6302,
+            "Actual Rows": 1608,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 1455,
+            "Shared Read Blocks": 1006,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chorizon",
+      "keys": 1024,
+      "form_sha256": "94d9ded540cd328c1f8d41e56d9a2c8bdea127357b79f1d998bb44f65193dae4",
+      "Planning Time": 1.554,
+      "Execution Time": 26.918,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 12605,
+        "Actual Rows": 3253,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 3809,
+        "Shared Read Blocks": 1099,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chorizon_lookup",
+            "Relation Name": "chorizon",
+            "Plan Rows": 12605,
+            "Actual Rows": 3253,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 3809,
+            "Shared Read Blocks": 1099,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chorizon",
+      "keys": 2048,
+      "form_sha256": "945c5ed0baf76b4abbb001acd00110b292851ab6ab12925b9d25cfe8e541cfd6",
+      "Planning Time": 2.987,
+      "Execution Time": 42.288,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 25210,
+        "Actual Rows": 6548,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 7732,
+        "Shared Read Blocks": 1978,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chorizon_lookup",
+            "Relation Name": "chorizon",
+            "Plan Rows": 25210,
+            "Actual Rows": 6548,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 7732,
+            "Shared Read Blocks": 1978,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chorizon",
+      "keys": 4096,
+      "form_sha256": "87c05c66b63e53c1d1083b9607450ae25ed7593a586614d950a54eed7bf4b5a1",
+      "Planning Time": 4.911,
+      "Execution Time": 79.887,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 50419,
+        "Actual Rows": 13017,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 15375,
+        "Shared Read Blocks": 3663,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chorizon_lookup",
+            "Relation Name": "chorizon",
+            "Plan Rows": 50419,
+            "Actual Rows": 13017,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 15375,
+            "Shared Read Blocks": 3663,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chfrags",
+      "keys": 1,
+      "form_sha256": "634bbacc3d087a648293167badc3a0ccc5c30ca6b436874904a341602939aa10",
+      "Planning Time": 0.854,
+      "Execution Time": 0.13,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 7,
+        "Actual Rows": 0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 4,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chfrags_lookup",
+            "Relation Name": "chfrags",
+            "Plan Rows": 7,
+            "Actual Rows": 0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 4,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chfrags",
+      "keys": 100,
+      "form_sha256": "f3994ce4d1f354f527817543923123a537075e6a3451bac61b26ea1bb7844968",
+      "Planning Time": 0.836,
+      "Execution Time": 3.458,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 705,
+        "Actual Rows": 178,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 195,
+        "Shared Read Blocks": 279,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chfrags_lookup",
+            "Relation Name": "chfrags",
+            "Plan Rows": 705,
+            "Actual Rows": 178,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 195,
+            "Shared Read Blocks": 279,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chfrags",
+      "keys": 512,
+      "form_sha256": "1dc43c284763b4fa0704f527a48f6dba0b737bd94722f622d4a45bbe058011d5",
+      "Planning Time": 1.335,
+      "Execution Time": 13.066,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 3608,
+        "Actual Rows": 932,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 1403,
+        "Shared Read Blocks": 1025,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chfrags_lookup",
+            "Relation Name": "chfrags",
+            "Plan Rows": 3608,
+            "Actual Rows": 932,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 1403,
+            "Shared Read Blocks": 1025,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chfrags",
+      "keys": 1024,
+      "form_sha256": "d2167ae8a38c64f4147e8018d8fa0f09fb410fb2e167a96f32c21ca9e233e966",
+      "Planning Time": 1.812,
+      "Execution Time": 21.868,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 7217,
+        "Actual Rows": 1781,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 3716,
+        "Shared Read Blocks": 1098,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chfrags_lookup",
+            "Relation Name": "chfrags",
+            "Plan Rows": 7217,
+            "Actual Rows": 1781,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 3716,
+            "Shared Read Blocks": 1098,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chfrags",
+      "keys": 2048,
+      "form_sha256": "b4ec22be4d94b6dcadbc028e8f01faabe50be88662b859e8edc79fb1b6b59e94",
+      "Planning Time": 2.816,
+      "Execution Time": 32.577,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 14434,
+        "Actual Rows": 3514,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 7580,
+        "Shared Read Blocks": 1926,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chfrags_lookup",
+            "Relation Name": "chfrags",
+            "Plan Rows": 14434,
+            "Actual Rows": 3514,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 7580,
+            "Shared Read Blocks": 1926,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chfrags",
+      "keys": 4096,
+      "form_sha256": "6406474cf159f466c94c2e72ffd73dca19eadf962c2d118d56020a69b10a0591",
+      "Planning Time": 4.593,
+      "Execution Time": 67.385,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 28868,
+        "Actual Rows": 6987,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 15153,
+        "Shared Read Blocks": 3449,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chfrags_lookup",
+            "Relation Name": "chfrags",
+            "Plan Rows": 28868,
+            "Actual Rows": 6987,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 15153,
+            "Shared Read Blocks": 3449,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chtexturegrp",
+      "keys": 1,
+      "form_sha256": "bda2416d6d052776a48f27392b7dc6db70dd68fa56a5cb702d4c53ecd29f9a70",
+      "Planning Time": 0.817,
+      "Execution Time": 0.148,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 8,
+        "Actual Rows": 3,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 5,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chtexturegrp_lookup",
+            "Relation Name": "chtexturegrp",
+            "Plan Rows": 8,
+            "Actual Rows": 3,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 5,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chtexturegrp",
+      "keys": 100,
+      "form_sha256": "cf803f566b583b1e2b8a494ceae0c9555b12ff3ceb637c0a55f8cb89006219d2",
+      "Planning Time": 0.838,
+      "Execution Time": 3.97,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 775,
+        "Actual Rows": 244,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 193,
+        "Shared Read Blocks": 308,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chtexturegrp_lookup",
+            "Relation Name": "chtexturegrp",
+            "Plan Rows": 775,
+            "Actual Rows": 244,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 193,
+            "Shared Read Blocks": 308,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chtexturegrp",
+      "keys": 512,
+      "form_sha256": "8efb66ef8d27eeaa1afaa9b09b3af05cf4f6ba51efb2bdc1c11141c1a81e43e2",
+      "Planning Time": 1.241,
+      "Execution Time": 17.05,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 3970,
+        "Actual Rows": 1078,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 1413,
+        "Shared Read Blocks": 1156,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chtexturegrp_lookup",
+            "Relation Name": "chtexturegrp",
+            "Plan Rows": 3970,
+            "Actual Rows": 1078,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 1413,
+            "Shared Read Blocks": 1156,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chtexturegrp",
+      "keys": 1024,
+      "form_sha256": "953e91d097c5263cd500134c24a046aa10011d589535e18294d90fd7ecb242ee",
+      "Planning Time": 1.747,
+      "Execution Time": 25.201,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 7939,
+        "Actual Rows": 2137,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 3825,
+        "Shared Read Blocks": 1296,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chtexturegrp_lookup",
+            "Relation Name": "chtexturegrp",
+            "Plan Rows": 7939,
+            "Actual Rows": 2137,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 3825,
+            "Shared Read Blocks": 1296,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chtexturegrp",
+      "keys": 2048,
+      "form_sha256": "18cdc85357d3007f9069e1a4b469e5231d3fdcd14510c5baf6928c1e81906c5f",
+      "Planning Time": 2.761,
+      "Execution Time": 43.339,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 15878,
+        "Actual Rows": 4278,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 7858,
+        "Shared Read Blocks": 2295,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chtexturegrp_lookup",
+            "Relation Name": "chtexturegrp",
+            "Plan Rows": 15878,
+            "Actual Rows": 4278,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 7858,
+            "Shared Read Blocks": 2295,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chtexturegrp",
+      "keys": 4096,
+      "form_sha256": "9f82c6daecb750280549c8ab4b0c5a8ef143132302128756347012cbb897803a",
+      "Planning Time": 3.951,
+      "Execution Time": 76.998,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 31756,
+        "Actual Rows": 8411,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 15887,
+        "Shared Read Blocks": 4166,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chtexturegrp_lookup",
+            "Relation Name": "chtexturegrp",
+            "Plan Rows": 31756,
+            "Actual Rows": 8411,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 15887,
+            "Shared Read Blocks": 4166,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "corestrictions",
+      "keys": 1,
+      "form_sha256": "0b22f05d68627ac9f05e2fbfdcc4cd9fdff3a4ead0b8902fb1e9a159a296c1e6",
+      "Planning Time": 0.686,
+      "Execution Time": 0.088,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 3,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "corestrictions_lookup",
+            "Relation Name": "corestrictions",
+            "Plan Rows": 1,
+            "Actual Rows": 0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 3,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "corestrictions",
+      "keys": 100,
+      "form_sha256": "5cfdd49d9413b7d742cbdaf1b64191a6ddc2cdc3c0cf4a9f8a0e372ba91ac8f7",
+      "Planning Time": 0.779,
+      "Execution Time": 1.89,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 111,
+        "Actual Rows": 30,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 147,
+        "Shared Read Blocks": 165,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "corestrictions_lookup",
+            "Relation Name": "corestrictions",
+            "Plan Rows": 111,
+            "Actual Rows": 30,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 147,
+            "Shared Read Blocks": 165,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "corestrictions",
+      "keys": 512,
+      "form_sha256": "a17eae14ce5c637d2921bd3c1a6497f3bed64d16870739a1e9a91b93e144f450",
+      "Planning Time": 0.986,
+      "Execution Time": 6.996,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 568,
+        "Actual Rows": 149,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 1035,
+        "Shared Read Blocks": 495,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "corestrictions_lookup",
+            "Relation Name": "corestrictions",
+            "Plan Rows": 568,
+            "Actual Rows": 149,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 1035,
+            "Shared Read Blocks": 495,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "corestrictions",
+      "keys": 1024,
+      "form_sha256": "25caad346dae4449d5fd7d5f923dad0d420019049a66f1b35f850bd4d96f9046",
+      "Planning Time": 1.544,
+      "Execution Time": 11.217,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1136,
+        "Actual Rows": 315,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 2338,
+        "Shared Read Blocks": 552,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "corestrictions_lookup",
+            "Relation Name": "corestrictions",
+            "Plan Rows": 1136,
+            "Actual Rows": 315,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 2338,
+            "Shared Read Blocks": 552,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "corestrictions",
+      "keys": 2048,
+      "form_sha256": "78f7693fd38ff1f2e06fdbf7010eed69f872b00442e0c042d0da75191483b95b",
+      "Planning Time": 2.775,
+      "Execution Time": 18.623,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 2272,
+        "Actual Rows": 641,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 4106,
+        "Shared Read Blocks": 893,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "corestrictions_lookup",
+            "Relation Name": "corestrictions",
+            "Plan Rows": 2272,
+            "Actual Rows": 641,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 4106,
+            "Shared Read Blocks": 893,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "corestrictions",
+      "keys": 4096,
+      "form_sha256": "9fb62cd28bd5542490a36f3b2bbda655bc7dcc2cfbfabb7f136978c63b46659a",
+      "Planning Time": 4.089,
+      "Execution Time": 36.474,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 3786,
+        "Actual Rows": 1249,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 684,
+        "Shared Read Blocks": 4958,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Plan Rows": 3786,
+            "Actual Rows": 1249,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 684,
+            "Shared Read Blocks": 4958,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Workers Planned": 2,
+            "Workers Launched": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Plan Rows": 1893,
+                "Actual Rows": 416,
+                "Actual Loops": 3,
+                "Shared Hit Blocks": 684,
+                "Shared Read Blocks": 4958,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Sort Method": "quicksort",
+                "Sort Space Used": 60,
+                "Sort Space Type": "Memory",
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Relation Name": "corestrictions",
+                    "Plan Rows": 1893,
+                    "Actual Rows": 416,
+                    "Actual Loops": 3,
+                    "Rows Removed by Filter": 132487,
+                    "Shared Hit Blocks": 572,
+                    "Shared Read Blocks": 4956,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "statsgo2_component",
+      "keys": 1024,
+      "form_sha256": "954d5ced7a9a5baca32629c28504aeaf05a37342940c55df4f92ff05b3f8aca3",
+      "Planning Time": 2.748,
+      "Execution Time": 98.263,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 5208,
+        "Actual Rows": 10989,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 8777,
+        "Shared Read Blocks": 11489,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Plan Rows": 5208,
+            "Actual Rows": 10989,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 8777,
+            "Shared Read Blocks": 11489,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Workers Planned": 2,
+            "Workers Launched": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Plan Rows": 2604,
+                "Actual Rows": 3663,
+                "Actual Loops": 3,
+                "Shared Hit Blocks": 8777,
+                "Shared Read Blocks": 11489,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Sort Method": "quicksort",
+                "Sort Space Used": 1332,
+                "Sort Space Type": "Memory",
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Join Type": "Inner",
+                    "Plan Rows": 2604,
+                    "Actual Rows": 3663,
+                    "Actual Loops": 3,
+                    "Shared Hit Blocks": 8761,
+                    "Shared Read Blocks": 11489,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Relation Name": "muaggatt",
+                        "Plan Rows": 142218,
+                        "Actual Rows": 113775,
+                        "Actual Loops": 3,
+                        "Rows Removed by Filter": 0,
+                        "Shared Hit Blocks": 0,
+                        "Shared Read Blocks": 7952,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Plan Rows": 6249,
+                        "Actual Rows": 10989,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 8699,
+                        "Shared Read Blocks": 3537,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "component_lookup",
+                            "Relation Name": "component",
+                            "Plan Rows": 6249,
+                            "Actual Rows": 10989,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 8699,
+                            "Shared Read Blocks": 3537,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "statsgo2_component",
+      "keys": 2048,
+      "form_sha256": "7264c37cd62dcd8465a7d3af408a2c450994f1f91f8d4243c2242547af5a887a",
+      "Planning Time": 3.289,
+      "Execution Time": 127.14,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 10416,
+        "Actual Rows": 21958,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 16722,
+        "Shared Read Blocks": 10006,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Plan Rows": 10416,
+            "Actual Rows": 21958,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 16722,
+            "Shared Read Blocks": 10006,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Workers Planned": 2,
+            "Workers Launched": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Plan Rows": 5208,
+                "Actual Rows": 7319,
+                "Actual Loops": 3,
+                "Shared Hit Blocks": 16722,
+                "Shared Read Blocks": 10006,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Sort Method": "quicksort",
+                "Sort Space Used": 2192,
+                "Sort Space Type": "Memory",
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Join Type": "Inner",
+                    "Plan Rows": 5208,
+                    "Actual Rows": 7319,
+                    "Actual Loops": 3,
+                    "Shared Hit Blocks": 16706,
+                    "Shared Read Blocks": 10006,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Relation Name": "muaggatt",
+                        "Plan Rows": 142218,
+                        "Actual Rows": 113775,
+                        "Actual Loops": 3,
+                        "Rows Removed by Filter": 0,
+                        "Shared Hit Blocks": 97,
+                        "Shared Read Blocks": 7855,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Plan Rows": 12498,
+                        "Actual Rows": 21958,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 16547,
+                        "Shared Read Blocks": 2151,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "component_lookup",
+                            "Relation Name": "component",
+                            "Plan Rows": 12498,
+                            "Actual Rows": 21958,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 16547,
+                            "Shared Read Blocks": 2151,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "statsgo2_component",
+      "keys": 4096,
+      "form_sha256": "80df1130b5d9f1d8e2034bdc0161bde84272959b58cbaf5b83db6b749de77cad",
+      "Planning Time": 4.555,
+      "Execution Time": 232.896,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 20830,
+        "Actual Rows": 44021,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 2171,
+        "Shared Read Blocks": 42061,
+        "Temp Read Blocks": 1199,
+        "Temp Written Blocks": 1202,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Plan Rows": 20830,
+            "Actual Rows": 44021,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 2171,
+            "Shared Read Blocks": 42061,
+            "Temp Read Blocks": 1199,
+            "Temp Written Blocks": 1202,
+            "Workers Planned": 2,
+            "Workers Launched": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Plan Rows": 10415,
+                "Actual Rows": 14674,
+                "Actual Loops": 3,
+                "Shared Hit Blocks": 2171,
+                "Shared Read Blocks": 42061,
+                "Temp Read Blocks": 1199,
+                "Temp Written Blocks": 1202,
+                "Sort Method": "external merge",
+                "Sort Space Used": 3104,
+                "Sort Space Type": "Disk",
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Join Type": "Inner",
+                    "Plan Rows": 10415,
+                    "Actual Rows": 14674,
+                    "Actual Loops": 3,
+                    "Shared Hit Blocks": 2057,
+                    "Shared Read Blocks": 42061,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Relation Name": "muaggatt",
+                        "Plan Rows": 142218,
+                        "Actual Rows": 113775,
+                        "Actual Loops": 3,
+                        "Rows Removed by Filter": 0,
+                        "Shared Hit Blocks": 193,
+                        "Shared Read Blocks": 7759,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Plan Rows": 10415,
+                        "Actual Rows": 14674,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 1802,
+                        "Shared Read Blocks": 34302,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "component",
+                            "Plan Rows": 10415,
+                            "Actual Rows": 14674,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 421504,
+                            "Shared Hit Blocks": 1802,
+                            "Shared Read Blocks": 34302,
+                            "Temp Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "pgrust": [
+    {
+      "family": "component",
+      "keys": 1,
+      "form_sha256": "fe86f844b989ca8782eec85e023868c9f19eaa5620c1e19e689e5931be0aa82d",
+      "Planning Time": 1.064,
+      "Execution Time": 7.096,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 6,
+        "Actual Rows": 2.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 7,
+        "Shared Read Blocks": 6,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plan Rows": 6,
+            "Actual Rows": 2.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "component_lookup",
+                "Relation Name": "component",
+                "Plan Rows": 6,
+                "Actual Rows": 2.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "muaggatt_unique",
+                "Relation Name": "muaggatt",
+                "Plan Rows": 1,
+                "Actual Rows": 1.0,
+                "Actual Loops": 2,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "component",
+      "keys": 100,
+      "form_sha256": "19566c1b9428a866715cba2c90d1701f517c16a00dc6f1cbb0c3aa3b27ad57df",
+      "Planning Time": 1.055,
+      "Execution Time": 9.183,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 604,
+        "Actual Rows": 348.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 1491,
+        "Shared Read Blocks": 407,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plan Rows": 604,
+            "Actual Rows": 348.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "component_lookup",
+                "Relation Name": "component",
+                "Plan Rows": 604,
+                "Actual Rows": 348.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              },
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "muaggatt_unique",
+                "Relation Name": "muaggatt",
+                "Plan Rows": 1,
+                "Actual Rows": 1.0,
+                "Actual Loops": 348,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "component",
+      "keys": 512,
+      "form_sha256": "d344083facd870b4c7c52b6f5ef3098b8ea1a1823c6e28fca4afb8451a5c2b6d",
+      "Planning Time": 1.266,
+      "Execution Time": 89.652,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 3092,
+        "Actual Rows": 2073.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 9596,
+        "Shared Read Blocks": 1006,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 3092,
+            "Actual Rows": 2073.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 9587,
+            "Shared Read Blocks": 1006,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Sort Method": "quicksort",
+            "Sort Space Used": 1149,
+            "Sort Space Type": "Memory",
+            "Plans": [
+              {
+                "Node Type": "Hash Join",
+                "Join Type": "Inner",
+                "Plan Rows": 3092,
+                "Actual Rows": 2073.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 9587,
+                "Shared Read Blocks": 1006,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Relation Name": "muaggatt",
+                    "Plan Rows": 341324,
+                    "Actual Rows": 341324.0,
+                    "Actual Loops": 1,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 7952,
+                    "Shared Read Blocks": 41,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  },
+                  {
+                    "Node Type": "Hash",
+                    "Plan Rows": 3092,
+                    "Actual Rows": 2073.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 1635,
+                    "Shared Read Blocks": 965,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Scan",
+                        "Index Name": "component_lookup",
+                        "Relation Name": "component",
+                        "Plan Rows": 3092,
+                        "Actual Rows": 2073.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 1635,
+                        "Shared Read Blocks": 965,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "component",
+      "keys": 1024,
+      "form_sha256": "75a641a3f79d27bf8b4d7d2a2515f5c5fc4a50b89125c35df5601be10b2f7939",
+      "Planning Time": 1.339,
+      "Execution Time": 54.23,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 6183,
+        "Actual Rows": 4048.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 12034,
+        "Shared Read Blocks": 1074,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 6183,
+            "Actual Rows": 4048.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 12025,
+            "Shared Read Blocks": 1074,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Sort Method": "quicksort",
+            "Sort Space Used": 2152,
+            "Sort Space Type": "Memory",
+            "Plans": [
+              {
+                "Node Type": "Hash Join",
+                "Join Type": "Inner",
+                "Plan Rows": 6183,
+                "Actual Rows": 4048.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 12025,
+                "Shared Read Blocks": 1074,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Relation Name": "muaggatt",
+                    "Plan Rows": 341324,
+                    "Actual Rows": 341324.0,
+                    "Actual Loops": 1,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 7952,
+                    "Shared Read Blocks": 27,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  },
+                  {
+                    "Node Type": "Hash",
+                    "Plan Rows": 6183,
+                    "Actual Rows": 4048.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 4073,
+                    "Shared Read Blocks": 1047,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Scan",
+                        "Index Name": "component_lookup",
+                        "Relation Name": "component",
+                        "Plan Rows": 6183,
+                        "Actual Rows": 4048.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 4073,
+                        "Shared Read Blocks": 1047,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "component",
+      "keys": 2048,
+      "form_sha256": "31e88f4370a01102220e563cac391008f553f9582d6a246971b1885d3d6f86a5",
+      "Planning Time": 1.958,
+      "Execution Time": 81.63,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 12367,
+        "Actual Rows": 7970.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 15880,
+        "Shared Read Blocks": 3289,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 12367,
+            "Actual Rows": 7970.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 15871,
+            "Shared Read Blocks": 3289,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Hash Join",
+                "Join Type": "Inner",
+                "Plan Rows": 12367,
+                "Actual Rows": 7970.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 15871,
+                "Shared Read Blocks": 3289,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Relation Name": "muaggatt",
+                    "Plan Rows": 341324,
+                    "Actual Rows": 341324.0,
+                    "Actual Loops": 1,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 7897,
+                    "Shared Read Blocks": 1323,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  },
+                  {
+                    "Node Type": "Hash",
+                    "Plan Rows": 12367,
+                    "Actual Rows": 7970.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 7974,
+                    "Shared Read Blocks": 1966,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Scan",
+                        "Index Name": "component_lookup",
+                        "Relation Name": "component",
+                        "Plan Rows": 12367,
+                        "Actual Rows": 7970.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 7974,
+                        "Shared Read Blocks": 1966,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "component",
+      "keys": 4096,
+      "form_sha256": "352d0e61d379e86801ea12e48c2fb0b27602a9dec47274353e2fdba8f79366c5",
+      "Planning Time": 2.203,
+      "Execution Time": 139.802,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 24733,
+        "Actual Rows": 15825.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 22825,
+        "Shared Read Blocks": 8442,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 24733,
+            "Actual Rows": 15825.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 22816,
+            "Shared Read Blocks": 8442,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Hash Join",
+                "Join Type": "Inner",
+                "Plan Rows": 24733,
+                "Actual Rows": 15825.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 22816,
+                "Shared Read Blocks": 8442,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Relation Name": "muaggatt",
+                    "Plan Rows": 341324,
+                    "Actual Rows": 341324.0,
+                    "Actual Loops": 1,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 7694,
+                    "Shared Read Blocks": 4838,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  },
+                  {
+                    "Node Type": "Hash",
+                    "Plan Rows": 24733,
+                    "Actual Rows": 15825.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 15122,
+                    "Shared Read Blocks": 3604,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Scan",
+                        "Index Name": "component_lookup",
+                        "Relation Name": "component",
+                        "Plan Rows": 24733,
+                        "Actual Rows": 15825.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 15122,
+                        "Shared Read Blocks": 3604,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "chorizon",
+      "keys": 1,
+      "form_sha256": "7eb9150a7e8bfe8d0feb850542a1737eae0e6d436709360fe469e88862a2d980",
+      "Planning Time": 0.642,
+      "Execution Time": 6.531,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 13,
+        "Actual Rows": 3.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 5,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chorizon_lookup",
+            "Relation Name": "chorizon",
+            "Plan Rows": 13,
+            "Actual Rows": 3.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chorizon",
+      "keys": 100,
+      "form_sha256": "3816b0fbb94a5807402ba551c6aa0ccdda627f659673a944d5950e6622d0574c",
+      "Planning Time": 0.705,
+      "Execution Time": 7.918,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1297,
+        "Actual Rows": 335.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 199,
+        "Shared Read Blocks": 286,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chorizon_lookup",
+            "Relation Name": "chorizon",
+            "Plan Rows": 1297,
+            "Actual Rows": 335.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chorizon",
+      "keys": 512,
+      "form_sha256": "9e893d17a5e9a89443c5cfd2aaee18ffaa59dba044746f3155dcb7a0a00a2864",
+      "Planning Time": 0.9,
+      "Execution Time": 17.407,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 6640,
+        "Actual Rows": 1608.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 1455,
+        "Shared Read Blocks": 1006,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chorizon_lookup",
+            "Relation Name": "chorizon",
+            "Plan Rows": 6640,
+            "Actual Rows": 1608.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chorizon",
+      "keys": 1024,
+      "form_sha256": "94d9ded540cd328c1f8d41e56d9a2c8bdea127357b79f1d998bb44f65193dae4",
+      "Planning Time": 0.871,
+      "Execution Time": 27.176,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 13281,
+        "Actual Rows": 3253.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 3809,
+        "Shared Read Blocks": 1100,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chorizon_lookup",
+            "Relation Name": "chorizon",
+            "Plan Rows": 13281,
+            "Actual Rows": 3253.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chorizon",
+      "keys": 2048,
+      "form_sha256": "945c5ed0baf76b4abbb001acd00110b292851ab6ab12925b9d25cfe8e541cfd6",
+      "Planning Time": 1.223,
+      "Execution Time": 48.652,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 26562,
+        "Actual Rows": 6548.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 7730,
+        "Shared Read Blocks": 1983,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chorizon_lookup",
+            "Relation Name": "chorizon",
+            "Plan Rows": 26562,
+            "Actual Rows": 6548.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chorizon",
+      "keys": 4096,
+      "form_sha256": "87c05c66b63e53c1d1083b9607450ae25ed7593a586614d950a54eed7bf4b5a1",
+      "Planning Time": 1.749,
+      "Execution Time": 90.182,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 53124,
+        "Actual Rows": 13017.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 15369,
+        "Shared Read Blocks": 3671,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chorizon_lookup",
+            "Relation Name": "chorizon",
+            "Plan Rows": 53124,
+            "Actual Rows": 13017.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chfrags",
+      "keys": 1,
+      "form_sha256": "634bbacc3d087a648293167badc3a0ccc5c30ca6b436874904a341602939aa10",
+      "Planning Time": 0.558,
+      "Execution Time": 1.927,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 7,
+        "Actual Rows": 0.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 4,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chfrags_lookup",
+            "Relation Name": "chfrags",
+            "Plan Rows": 7,
+            "Actual Rows": 0.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chfrags",
+      "keys": 100,
+      "form_sha256": "f3994ce4d1f354f527817543923123a537075e6a3451bac61b26ea1bb7844968",
+      "Planning Time": 0.652,
+      "Execution Time": 4.919,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 660,
+        "Actual Rows": 178.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 195,
+        "Shared Read Blocks": 279,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chfrags_lookup",
+            "Relation Name": "chfrags",
+            "Plan Rows": 660,
+            "Actual Rows": 178.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chfrags",
+      "keys": 512,
+      "form_sha256": "1dc43c284763b4fa0704f527a48f6dba0b737bd94722f622d4a45bbe058011d5",
+      "Planning Time": 0.828,
+      "Execution Time": 14.476,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 3381,
+        "Actual Rows": 932.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 1403,
+        "Shared Read Blocks": 1025,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chfrags_lookup",
+            "Relation Name": "chfrags",
+            "Plan Rows": 3381,
+            "Actual Rows": 932.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chfrags",
+      "keys": 1024,
+      "form_sha256": "d2167ae8a38c64f4147e8018d8fa0f09fb410fb2e167a96f32c21ca9e233e966",
+      "Planning Time": 0.947,
+      "Execution Time": 18.417,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 6762,
+        "Actual Rows": 1781.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 3716,
+        "Shared Read Blocks": 1098,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chfrags_lookup",
+            "Relation Name": "chfrags",
+            "Plan Rows": 6762,
+            "Actual Rows": 1781.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chfrags",
+      "keys": 2048,
+      "form_sha256": "b4ec22be4d94b6dcadbc028e8f01faabe50be88662b859e8edc79fb1b6b59e94",
+      "Planning Time": 1.188,
+      "Execution Time": 31.14,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 13525,
+        "Actual Rows": 3514.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 7580,
+        "Shared Read Blocks": 1926,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chfrags_lookup",
+            "Relation Name": "chfrags",
+            "Plan Rows": 13525,
+            "Actual Rows": 3514.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chfrags",
+      "keys": 4096,
+      "form_sha256": "6406474cf159f466c94c2e72ffd73dca19eadf962c2d118d56020a69b10a0591",
+      "Planning Time": 2.128,
+      "Execution Time": 57.032,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 27049,
+        "Actual Rows": 6987.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 15153,
+        "Shared Read Blocks": 3451,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chfrags_lookup",
+            "Relation Name": "chfrags",
+            "Plan Rows": 27049,
+            "Actual Rows": 6987.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chtexturegrp",
+      "keys": 1,
+      "form_sha256": "bda2416d6d052776a48f27392b7dc6db70dd68fa56a5cb702d4c53ecd29f9a70",
+      "Planning Time": 0.672,
+      "Execution Time": 2.271,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 8,
+        "Actual Rows": 3.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 5,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chtexturegrp_lookup",
+            "Relation Name": "chtexturegrp",
+            "Plan Rows": 8,
+            "Actual Rows": 3.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chtexturegrp",
+      "keys": 100,
+      "form_sha256": "cf803f566b583b1e2b8a494ceae0c9555b12ff3ceb637c0a55f8cb89006219d2",
+      "Planning Time": 0.624,
+      "Execution Time": 4.643,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 821,
+        "Actual Rows": 244.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 193,
+        "Shared Read Blocks": 308,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chtexturegrp_lookup",
+            "Relation Name": "chtexturegrp",
+            "Plan Rows": 821,
+            "Actual Rows": 244.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chtexturegrp",
+      "keys": 512,
+      "form_sha256": "8efb66ef8d27eeaa1afaa9b09b3af05cf4f6ba51efb2bdc1c11141c1a81e43e2",
+      "Planning Time": 0.718,
+      "Execution Time": 13.675,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 4203,
+        "Actual Rows": 1078.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 1413,
+        "Shared Read Blocks": 1156,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chtexturegrp_lookup",
+            "Relation Name": "chtexturegrp",
+            "Plan Rows": 4203,
+            "Actual Rows": 1078.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chtexturegrp",
+      "keys": 1024,
+      "form_sha256": "953e91d097c5263cd500134c24a046aa10011d589535e18294d90fd7ecb242ee",
+      "Planning Time": 0.888,
+      "Execution Time": 21.029,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 8406,
+        "Actual Rows": 2137.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 3825,
+        "Shared Read Blocks": 1297,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chtexturegrp_lookup",
+            "Relation Name": "chtexturegrp",
+            "Plan Rows": 8406,
+            "Actual Rows": 2137.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chtexturegrp",
+      "keys": 2048,
+      "form_sha256": "18cdc85357d3007f9069e1a4b469e5231d3fdcd14510c5baf6928c1e81906c5f",
+      "Planning Time": 1.276,
+      "Execution Time": 35.075,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 16812,
+        "Actual Rows": 4278.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 7859,
+        "Shared Read Blocks": 2295,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chtexturegrp_lookup",
+            "Relation Name": "chtexturegrp",
+            "Plan Rows": 16812,
+            "Actual Rows": 4278.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "chtexturegrp",
+      "keys": 4096,
+      "form_sha256": "9f82c6daecb750280549c8ab4b0c5a8ef143132302128756347012cbb897803a",
+      "Planning Time": 2.134,
+      "Execution Time": 65.635,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 33624,
+        "Actual Rows": 8411.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 15888,
+        "Shared Read Blocks": 4169,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "chtexturegrp_lookup",
+            "Relation Name": "chtexturegrp",
+            "Plan Rows": 33624,
+            "Actual Rows": 8411.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "corestrictions",
+      "keys": 1,
+      "form_sha256": "0b22f05d68627ac9f05e2fbfdcc4cd9fdff3a4ead0b8902fb1e9a159a296c1e6",
+      "Planning Time": 0.707,
+      "Execution Time": 1.392,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 0.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 0,
+        "Shared Read Blocks": 3,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "corestrictions_lookup",
+            "Relation Name": "corestrictions",
+            "Plan Rows": 1,
+            "Actual Rows": 0.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "corestrictions",
+      "keys": 100,
+      "form_sha256": "5cfdd49d9413b7d742cbdaf1b64191a6ddc2cdc3c0cf4a9f8a0e372ba91ac8f7",
+      "Planning Time": 0.631,
+      "Execution Time": 3.157,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 110,
+        "Actual Rows": 30.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 147,
+        "Shared Read Blocks": 165,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "corestrictions_lookup",
+            "Relation Name": "corestrictions",
+            "Plan Rows": 110,
+            "Actual Rows": 30.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "corestrictions",
+      "keys": 512,
+      "form_sha256": "a17eae14ce5c637d2921bd3c1a6497f3bed64d16870739a1e9a91b93e144f450",
+      "Planning Time": 0.811,
+      "Execution Time": 7.68,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 564,
+        "Actual Rows": 149.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 1035,
+        "Shared Read Blocks": 495,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "corestrictions_lookup",
+            "Relation Name": "corestrictions",
+            "Plan Rows": 564,
+            "Actual Rows": 149.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "corestrictions",
+      "keys": 1024,
+      "form_sha256": "25caad346dae4449d5fd7d5f923dad0d420019049a66f1b35f850bd4d96f9046",
+      "Planning Time": 1.004,
+      "Execution Time": 10.837,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1128,
+        "Actual Rows": 315.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 2338,
+        "Shared Read Blocks": 552,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "corestrictions_lookup",
+            "Relation Name": "corestrictions",
+            "Plan Rows": 1128,
+            "Actual Rows": 315.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "corestrictions",
+      "keys": 2048,
+      "form_sha256": "78f7693fd38ff1f2e06fdbf7010eed69f872b00442e0c042d0da75191483b95b",
+      "Planning Time": 1.444,
+      "Execution Time": 17.945,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 2257,
+        "Actual Rows": 641.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 4104,
+        "Shared Read Blocks": 895,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "corestrictions_lookup",
+            "Relation Name": "corestrictions",
+            "Plan Rows": 2257,
+            "Actual Rows": 641.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "corestrictions",
+      "keys": 4096,
+      "form_sha256": "9fb62cd28bd5542490a36f3b2bbda655bc7dcc2cfbfabb7f136978c63b46659a",
+      "Planning Time": 1.826,
+      "Execution Time": 26.9,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 4513,
+        "Actual Rows": 1249.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 6725,
+        "Shared Read Blocks": 1363,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Index Name": "corestrictions_lookup",
+            "Relation Name": "corestrictions",
+            "Plan Rows": 4513,
+            "Actual Rows": 1249.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 0,
+            "Shared Read Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      }
+    },
+    {
+      "family": "statsgo2_component",
+      "keys": 1024,
+      "form_sha256": "954d5ced7a9a5baca32629c28504aeaf05a37342940c55df4f92ff05b3f8aca3",
+      "Planning Time": 1.696,
+      "Execution Time": 76.819,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 6183,
+        "Actual Rows": 10989.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 9355,
+        "Shared Read Blocks": 10002,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 6183,
+            "Actual Rows": 10989.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 9346,
+            "Shared Read Blocks": 10002,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Hash Join",
+                "Join Type": "Inner",
+                "Plan Rows": 6183,
+                "Actual Rows": 10989.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 9346,
+                "Shared Read Blocks": 10002,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Relation Name": "muaggatt",
+                    "Plan Rows": 341324,
+                    "Actual Rows": 341324.0,
+                    "Actual Loops": 1,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 7427,
+                    "Shared Read Blocks": 7952,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  },
+                  {
+                    "Node Type": "Hash",
+                    "Plan Rows": 6183,
+                    "Actual Rows": 10989.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 1919,
+                    "Shared Read Blocks": 2050,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Scan",
+                        "Index Name": "component_lookup",
+                        "Relation Name": "component",
+                        "Plan Rows": 6183,
+                        "Actual Rows": 10989.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 1919,
+                        "Shared Read Blocks": 2050,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "statsgo2_component",
+      "keys": 2048,
+      "form_sha256": "7264c37cd62dcd8465a7d3af408a2c450994f1f91f8d4243c2242547af5a887a",
+      "Planning Time": 1.764,
+      "Execution Time": 121.821,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 12367,
+        "Actual Rows": 21958.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 11385,
+        "Shared Read Blocks": 9097,
+        "Temp Read Blocks": 1823,
+        "Temp Written Blocks": 1823,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 12367,
+            "Actual Rows": 21958.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 11376,
+            "Shared Read Blocks": 9097,
+            "Temp Read Blocks": 1823,
+            "Temp Written Blocks": 1823,
+            "Plans": [
+              {
+                "Node Type": "Hash Join",
+                "Join Type": "Inner",
+                "Plan Rows": 12367,
+                "Actual Rows": 21958.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 11376,
+                "Shared Read Blocks": 9097,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 1823,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Relation Name": "muaggatt",
+                    "Plan Rows": 341324,
+                    "Actual Rows": 341324.0,
+                    "Actual Loops": 1,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 7449,
+                    "Shared Read Blocks": 7760,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 1823
+                  },
+                  {
+                    "Node Type": "Hash",
+                    "Plan Rows": 12367,
+                    "Actual Rows": 21958.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 3927,
+                    "Shared Read Blocks": 1337,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Scan",
+                        "Index Name": "component_lookup",
+                        "Relation Name": "component",
+                        "Plan Rows": 12367,
+                        "Actual Rows": 21958.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 3927,
+                        "Shared Read Blocks": 1337,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "statsgo2_component",
+      "keys": 4096,
+      "form_sha256": "80df1130b5d9f1d8e2034bdc0161bde84272959b58cbaf5b83db6b749de77cad",
+      "Planning Time": 2.684,
+      "Execution Time": 198.695,
+      "Plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 24733,
+        "Actual Rows": 44021.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 11406,
+        "Shared Read Blocks": 8737,
+        "Temp Read Blocks": 3653,
+        "Temp Written Blocks": 3653,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 24733,
+            "Actual Rows": 44021.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 11397,
+            "Shared Read Blocks": 8737,
+            "Temp Read Blocks": 3653,
+            "Temp Written Blocks": 3653,
+            "Plans": [
+              {
+                "Node Type": "Hash Join",
+                "Join Type": "Inner",
+                "Plan Rows": 24733,
+                "Actual Rows": 44021.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 11397,
+                "Shared Read Blocks": 8737,
+                "Temp Read Blocks": 0,
+                "Temp Written Blocks": 3653,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Relation Name": "muaggatt",
+                    "Plan Rows": 341324,
+                    "Actual Rows": 341324.0,
+                    "Actual Loops": 1,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 7460,
+                    "Shared Read Blocks": 7568,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 3653
+                  },
+                  {
+                    "Node Type": "Hash",
+                    "Plan Rows": 24733,
+                    "Actual Rows": 44021.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 3937,
+                    "Shared Read Blocks": 1169,
+                    "Temp Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Scan",
+                        "Index Name": "component_lookup",
+                        "Relation Name": "component",
+                        "Plan Rows": 24733,
+                        "Actual Rows": 44021.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 3937,
+                        "Shared Read Blocks": 1169,
+                        "Temp Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
