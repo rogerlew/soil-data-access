@@ -598,3 +598,24 @@ outside Git. Project a verified immutable source to a separate PostgreSQL
 relation and a bulk donor index. Compare HTTP responses to the independent
 SQLite projection in private scratch. Preserve all v1 routes and privileges.
 No shared activation. Release and deployment gates remain separate.
+
+## 29 December 2026 · Forest survey profile
+
+- [x] Freeze forest-survey-v1 before the /v2 implementation. Retain the
+  existing /v1 runtime, roles and replay fixtures.
+- [x] Compare the independent GeoPackage projection, PostgreSQL and HTTP
+  response for all 1,195 reference rows, reordered input and one absent
+  key. Exercise the ten error cases with `scripts/verify_survey.py`.
+- [x] Rebuild the isolated Compose replay at 4d8f279. The first database
+  initialization timed out during the PostGIS shutdown checkpoint. The
+  initialized volume recovered on restart and the complete five-cache
+  replay passed. See [local evidence](../artifacts/runtime/compose-validation.json).
+
+The 1 October national snapshot took 903.63 seconds to project and load on
+an Intel Xeon E5-2697 v2 with 12 projection workers and private PostgreSQL
+16. The importer saw 331,762 map units and 1,204,944 components. The
+sorted donor index has SHA-256
+`681c5b6811a17dceca0d6305af51ca29787d5dc419f5ba121e4adc7b9b87eca7`.
+Forest-RS R7 holds the independent 182-key comparison and exception report.
+Keep review of scientific suitability separate from API transport. No
+shared database, production release or default-client change.
