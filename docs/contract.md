@@ -218,7 +218,13 @@ Retain `GET /v1/metadata`, `POST /Tabular/post.rest` and legacy SSURGO and STATS
 | Request | Response and invariant |
 | --- | --- |
 | `GET /v2/metadata` | [Exact reference](../contracts/survey/metadata.json). Advertise the profile, dataset, immutable release, source SHA-256, maximum batch size, table keys, required columns, types and source units. A release identifies one immutable import. |
-| `POST /v2/survey` | [Request](../contracts/survey/request.json) → response pinned by [R6 digest](../contracts/survey/response.sha256). Require JSON with exactly these four keys. Request 1–64 unique positive decimal MUKEY strings without padding. The cap is a fixture batch size to verify in RS2. A client must honor the advertised cap. |
+| `POST /v2/survey` | [Request](../contracts/survey/request.json) → response pinned by [R6 digest](../contracts/survey/response.sha256). Require JSON with exactly these four keys. Request 1–64 unique positive decimal MUKEY strings without padding. The request cap is independent of the response size limits. Clients must honor the advertised cap. |
 | Complete 200 response | Echo dataset, profile and release. Return all nine arrays in one snapshot, ordered by numeric primary key within each table. Echo absent keys in `missing` in numeric order. Include each shared legend only once. A client reconciles keys, counts and parentage before accepting a batch. |
 | Errors | Return a JSON object with `code` and `message` strings. 400 `invalid_request` for duplicate/unknown fields, bad IDs or empty/duplicate lists. 413 `batch_limit`, 422 `unsupported_profile` including unsupported dataset, 409 `release_mismatch`, 503 `snapshot_unavailable`. No partial success body on failure. |
 
+The service counts projected rows and bytes before writing a response.
+A batch can encounter the 100,000 row or 16 MiB limits before it reaches
+64 keys. On a 413, divide a multi-key batch by whole map units. Report an
+oversized single key as unavailable. Never publish a partial component
+tree. Check [the import instructions](runtime-contract.md#reproduce-the-r7-local-snapshot)
+before attempting a local replay.
