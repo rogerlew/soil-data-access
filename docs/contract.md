@@ -210,3 +210,14 @@ full SDA compatibility without evidence.
 26-query syntax probe and parser maintenance breadth. The [local runtime stack](runtime-dependencies.md) is now pinned and implemented. Rust sqlparser parses the tested SQL Server spatial intersection
 expression that GoSQLX rejects. Neither parser translates semantics or enforces
 query safety; PostgreSQL/PostGIS parity and resource containment remain gates.
+## Service contract
+
+Retain `GET /v1/metadata`, `POST /Tabular/post.rest` and legacy SSURGO and STATSGO2 clients unchanged. Use the following contract for the new SSURGO producer. RS2 owns publication in soil-data-access. Do not infer support from a successful legacy query.
+
+| Request | Response and invariant |
+| --- | --- |
+| `GET /v2/metadata` | [Exact reference](../contracts/survey/metadata.json). Advertise the profile, dataset, immutable release, source SHA-256, maximum batch size, table keys, required columns, types and source units. A release identifies one immutable import. |
+| `POST /v2/survey` | [Request](../contracts/survey/request.json) → response pinned by [R6 digest](../contracts/survey/response.sha256). Require JSON with exactly these four keys. Request 1–64 unique positive decimal MUKEY strings without padding. The cap is a fixture batch size to verify in RS2. A client must honor the advertised cap. |
+| Complete 200 response | Echo dataset, profile and release. Return all nine arrays in one snapshot, ordered by numeric primary key within each table. Echo absent keys in `missing` in numeric order. Include each shared legend only once. A client reconciles keys, counts and parentage before accepting a batch. |
+| Errors | Return a JSON object with `code` and `message` strings. 400 `invalid_request` for duplicate/unknown fields, bad IDs or empty/duplicate lists. 413 `batch_limit`, 422 `unsupported_profile` including unsupported dataset, 409 `release_mismatch`, 503 `snapshot_unavailable`. No partial success body on failure. |
+

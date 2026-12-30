@@ -588,3 +588,13 @@ Forest activation is complete: operator-approved WEPPpy PR #675 is merged; all f
 shared consumers have mirror-first settings. Four normal-queue RQ jobs validate both
 datasets and 152 exact-reference prepared soils. Source/configuration backups and
 unrelated shared work are preserved. See artifacts/forest/activation for receipts.
+
+## RS2 · 29 December 2026
+
+Use the R6 baseline from wepp-in-the-woods/wepp-forest-rs at 4af937c4,
+docs/work-packages/20261229_rock_outcrop/r6. Freeze the supplied metadata,
+request and response digest before implementation. Keep the USDA GeoPackage
+outside Git. Project a verified immutable source to a separate PostgreSQL
+relation and a bulk donor index. Compare HTTP responses to the independent
+SQLite projection in private scratch. Preserve all v1 routes and privileges.
+No shared activation. Release and deployment gates remain separate.
