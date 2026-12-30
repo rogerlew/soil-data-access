@@ -210,6 +210,7 @@ full SDA compatibility without evidence.
 26-query syntax probe and parser maintenance breadth. The [local runtime stack](runtime-dependencies.md) is now pinned and implemented. Rust sqlparser parses the tested SQL Server spatial intersection
 expression that GoSQLX rejects. Neither parser translates semantics or enforces
 query safety; PostgreSQL/PostGIS parity and resource containment remain gates.
+
 ## Service contract
 
 Retain `GET /v1/metadata`, `POST /Tabular/post.rest` and legacy SSURGO and STATSGO2 clients unchanged. Use the following contract for the new SSURGO producer. RS2 owns publication in soil-data-access. Do not infer support from a successful legacy query.

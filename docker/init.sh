@@ -16,3 +16,6 @@ REVOKE ALL ON DATABASE soil FROM PUBLIC;
 GRANT CONNECT ON DATABASE soil TO soil_serve;
 SQL
 psql --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --set=ON_ERROR_STOP=1 --file=/opt/soil/001_replay.sql
+if [ -f /opt/soil/002_survey.sql ]; then
+    psql --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --set=ON_ERROR_STOP=1 --file=/opt/soil/002_survey.sql
+fi

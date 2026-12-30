@@ -1,5 +1,6 @@
 mod planner;
 mod runtime;
+mod survey;
 
 use axum::{
     extract::{rejection::FormRejection, DefaultBodyLimit, State},
@@ -272,6 +273,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let router = Router::new()
         .route("/Tabular/post.rest", post(query))
         .route("/v1/metadata", get(metadata))
+        .route("/v2/metadata", get(survey::metadata))
+        .route("/v2/survey", post(survey::query))
         .fallback(invalid)
         .method_not_allowed_fallback(invalid)
         .layer(DefaultBodyLimit::max(128 * 1024))
