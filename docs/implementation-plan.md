@@ -649,3 +649,15 @@ sorted donor index has SHA-256
 Forest-RS R7 holds the independent 182-key comparison and exception report.
 Keep review of scientific suitability separate from API transport. No
 shared database, production release or default-client change.
+
+### 31 December 2026 · Combined survey and readiness checks
+
+At 4ca319b the isolated Compose replay passed all five caches with the
+survey routes and the bounded readiness probe in the same build. The
+[combined record](../artifacts/runtime/compose-validation.json) pins the
+source hashes and API trace. Both probe cases used one task. A matching
+release succeeded and a different release failed. The five Rust tests,
+Clippy, 40 Python tests and the runtime evidence check passed.
+
+This check covered the legacy replay and readiness path. The national
+survey import and comparison above remain tied to the R7 build.
