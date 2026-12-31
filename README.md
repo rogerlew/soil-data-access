@@ -94,6 +94,10 @@ PostgreSQL has no published port. API success logs contain request IDs, query fa
 release and row count. Use `docker compose logs api` for those records. See the
 [security review](docs/runtime-security-review.md) for controls and open public gates.
 
+The [large-request study](docs/large-request-study.md) records the PostgreSQL
+and pgrust comparison at up to 4,096 keys and eight clients. PostgreSQL/PostGIS
+is the only database stack this project ships.
+
 ## Developer checks
 
 ```bash

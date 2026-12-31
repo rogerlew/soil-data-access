@@ -23,6 +23,8 @@ still deployment prerequisites.
 
 ## Progress
 
+- [x] (2026-12-21 UTC) Measure PostgreSQL and pgrust with increasing request sizes on isolated copies of the national import. See [large-request study](large-request-study.md).
+
 - [x] (2026-11-18) Incident recovery: national SSURGO and STATSGO2 active on forest; 22,073,263 imported rows; staged/HTTP parity for both datasets; cavernous-oxygen rebuilt with 32 verified prepared soils; 152 canary inputs match references. See docs/nationwide-recovery-plan.md and artifacts/national.
 
 
@@ -51,6 +53,7 @@ still deployment prerequisites.
 - [x] (2026-11-20 UTC) Verify a paired live SDA and mirror multi-OFE prescribed-fire canary across 68 hillslopes and 240 segments. Read back treatment on the same 93 segments and compare prepared soil and management inputs.
 - [ ] Extend geographic coverage and assess other treatment workflows.
 - [x] (2026-11-20 UTC) Verify live cold USDA fallback and fresh mirror recovery on the forest normal queue. Both phases match the reference base soil and all 76 prepared inputs.
+- [x] (2026-11-20 UTC) Measure [paired forest client latency](sda-performance-benchmark.md) for 11 JSON workloads and cold/warm WEPPpy acquisitions.
 - [x] Start new soil API/database services in forest dev Compose.
 - [x] Integrate protected Compose change and activate shared forest client defaults; four normal-queue canary jobs pass.
 - [ ] Later scope: forest1 and production activation.
@@ -85,6 +88,10 @@ Environment-specific host/routing/storage ownership is /workdir/open-wepp-org,
 which manages Talos/Kubernetes; do not assume those nodes run Docker Compose.
 
 ## Surprises & Discoveries
+
+2026-12-21 UTC. PostgreSQL switched to parallel scans in sampled 4,096-key
+component and restriction plans. Disabling parallel query in the isolated
+stack helped concurrent throughput but slowed single-client component reads.
 
 The recovered SDA service uses an empty string for some component `geomdesc`
 values stored as null in the mirror. Both paths yield null in the WEPPpy cache.
@@ -148,6 +155,11 @@ had none; the collector now rejects that condition before opening SQLite. See
 docs/corpus-snapshot-contract.md for the incident and regression coverage.
 
 ## Decision Log
+
+2026-12-21 UTC. Retain the large-request report, charts and measurements.
+Keep PostgreSQL/PostGIS as the sole supported database stack. The operator
+chose to exclude the AGPL-licensed pgrust engine from the project. The
+evaluation used separate containers with the same API image and source snapshot.
 
 2026-11-20 UTC: Use matching USDA survey versions and timestamps for this bounded
 comparison. Retain the observed duplicate order and cache selections for review.
@@ -431,6 +443,11 @@ remove persistent volumes as routine cleanup.
 
 ## Outcomes & Retrospective
 
+2026-12-21 UTC. The [45 paired conditions](large-request-study.md) produced
+matching responses in 2,880 timed requests. pgrust missed the prespecified
+breadth of improvement. Keep the existing PostgreSQL defaults. All comparison
+stacks used disposable storage and were removed after the study.
+
 2026-11-20 UTC: Twelve sampled map units had the same validity decisions across
 legacy SDA, bounded SDA XML and mirror JSON. All eleven valid mirror base soils
 matched the legacy model-input lines, with a restriction diagnostic difference
@@ -590,7 +607,7 @@ health check. The corrected executable started one task for each tested outcome
 and rejected a mismatched release. The process check is in
 `scripts/verify_probe_process.py`. The isolated runtime suite reproduced all
 five cache fixtures and passed overload, deadline, release-switch and recovery
-checks. See `artifacts/runtime/compose-validation.json` for its scope and trace.
+checks. See `artifacts/runtime/3b339c4-compose-validation.json` for its scope and trace.
 
 Forest replaced only the API. Five successive Docker checks passed, and the
 observed peak through watershed recovery was 16 of 128 tasks. A cold-cache
@@ -601,3 +618,46 @@ in their provenance. The soil summary contained 37 rows. See
 `artifacts/forest/probe-recovery-20261206.json` for per-table digests. The
 original reason two probe processes lingered and the cause of the external
 USDA deadline remain undetermined.
+
+## RS2 · 29 December 2026
+
+Use the R6 baseline from wepp-in-the-woods/wepp-forest-rs at 4af937c4,
+docs/work-packages/20261229_rock_outcrop/r6. Freeze the supplied metadata,
+request and response digest before implementation. Keep the USDA GeoPackage
+outside Git. Project a verified immutable source to a separate PostgreSQL
+relation and a bulk donor index. Compare HTTP responses to the independent
+SQLite projection in private scratch. Preserve all v1 routes and privileges.
+No shared activation. Release and deployment gates remain separate.
+
+## 29 December 2026 · Forest survey profile
+
+- [x] Freeze forest-survey-v1 before the /v2 implementation. Retain the
+  existing /v1 runtime, roles and replay fixtures.
+- [x] Compare the independent GeoPackage projection, PostgreSQL and HTTP
+  response for all 1,195 reference rows, reordered input and one absent
+  key. Exercise the ten error cases with `scripts/verify_survey.py`.
+- [x] Rebuild the isolated Compose replay at 4d8f279. The first database
+  initialization timed out during the PostGIS shutdown checkpoint. The
+  initialized volume recovered on restart and the complete five-cache
+  replay passed. See [local evidence](../artifacts/runtime/4d8f279-compose-validation.json).
+
+The 1 October national snapshot took 903.63 seconds to project and load on
+an Intel Xeon E5-2697 v2 with 12 projection workers and private PostgreSQL
+16. The importer saw 331,762 map units and 1,204,944 components. The
+sorted donor index has SHA-256
+`681c5b6811a17dceca0d6305af51ca29787d5dc419f5ba121e4adc7b9b87eca7`.
+Forest-RS R7 holds the independent 182-key comparison and exception report.
+Keep review of scientific suitability separate from API transport. No
+shared database, production release or default-client change.
+
+### 31 December 2026 · Combined survey and readiness checks
+
+At 4ca319b the isolated Compose replay passed all five caches with the
+survey routes and the bounded readiness probe in the same build. The
+[combined record](../artifacts/runtime/compose-validation.json) pins the
+source hashes and API trace. Both probe cases used one task. A matching
+release succeeded and a different release failed. The five Rust tests,
+Clippy, 40 Python tests and the runtime evidence check passed.
+
+This check covered the legacy replay and readiness path. The national
+survey import and comparison above remain tied to the R7 build.

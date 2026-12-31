@@ -14,7 +14,8 @@ def verify(root=ROOT):
     if receipt['code_revision'] != receipt['metadata']['code_revision']:
         raise ValueError('Metadata code revision differs')
     required = {'Cargo.lock', 'compose.yaml', 'Dockerfile', 'src/main.rs', 'src/planner.rs', 'src/runtime.rs',
-                'scripts/replay_cache.py', 'scripts/verify_runtime.py', 'migrations/001_replay.sql'}
+                'scripts/replay_cache.py', 'scripts/verify_runtime.py', 'migrations/001_replay.sql', 'src/survey.rs', 'migrations/002_survey.sql',
+                'Cargo.toml', 'contracts/survey/metadata.json', 'docker/init.sh'}
     if set(receipt['source_files']) != required:
         raise ValueError('Missing source binding')
     for name, expected in receipt['source_files'].items():

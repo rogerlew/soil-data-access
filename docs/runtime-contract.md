@@ -70,3 +70,27 @@ rows for duplicate/null/large-identifier semantics. Retain malicious-query rejec
 role write denial, timeout/cancellation, overload, restart, failed import, and release
 activation evidence. Then wire the actual WEPPpy JSON client in a separate worktree
 and compare fresh-cache generated soils; API record parity alone is insufficient.
+
+### Reproduce the R7 local snapshot
+
+Use an empty private database with a serving role named `soil_serve`.
+Apply migrations 001 and 002 with the import role. Set the normal libpq
+connection settings for the import session. Use a fresh directory and
+the exact GeoPackage identified in [metadata](../contracts/survey/metadata.json).
+
+```sh
+python3 scripts/import_survey.py "$WORK/data" --source "$DB" --workers 12 --load
+cargo build --locked --release
+```
+
+Point the server's `DATABASE_URL` at the serving role and set
+`CODE_REVISION` to the built source revision. Start the executable on
+a loopback address. With the R6 fixture from wepp-forest-rs run
+
+```sh
+python3 scripts/verify_survey.py "$BASE_URL" "$R6/survey.json"
+```
+
+Keep the manifest, partitions and donor index together. The load uses
+one transaction. Use a new database for another snapshot. A pre-existing
+Compose volume does not run new initialization scripts automatically.

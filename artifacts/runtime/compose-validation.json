@@ -325,7 +325,7 @@
   "lifecycle": {
     "inflight_release_and_rows_stay_consistent": true,
     "next_request_observes_new_release": true,
-    "disconnect_cleanup_seconds": 4.8661974593997,
+    "disconnect_cleanup_seconds": 4.841503685107455,
     "restart_preserves_release": true
   },
   "output_limits": {
@@ -347,28 +347,33 @@
       ],
       "id": "replay-statsgo-001-2725874f3fe9"
     },
-    "code_revision": "3b339c4a0cf44124e3a8d7f2b3a65abf7e925121",
+    "code_revision": "4ca319b572ac55a9494345450085f367b88365ab",
     "contract_version": "wepppy-json-v1",
     "official": false,
     "ready": true,
     "service": "soil-data-access"
   },
-  "code_revision": "3b339c4a0cf44124e3a8d7f2b3a65abf7e925121",
+  "code_revision": "4ca319b572ac55a9494345450085f367b88365ab",
+  "observed_at": "2026-12-31T14:33:23.473029+00:00",
   "source_files": {
     "Cargo.lock": "5902bbac66f6847188c0f8dad0c69cad6a5d3e43ddab037f26ca79057e21bdfd",
-    "compose.yaml": "7436a69be843c239fd202c3f525c8f3541c1cce66d4eac8ddacebfd980a98f16",
+    "Cargo.toml": "7510f58482b28f28caaf597193b51563448f87c5e3d19a82e57792bac8e19049",
     "Dockerfile": "3e006ded094f2e505ad74f8bc169391e7fe413b0a3cd2e0666c24a012ede8afa",
-    "src/main.rs": "a31657eb7c05c268efc15cc93f80f897321dbda133998398631b9a2861257d60",
-    "src/planner.rs": "7f05d13368f675151ae1aaf61332201bed015554c87af3b9f24cf549fdd45c21",
+    "compose.yaml": "eb1260af21f4eef2a69c546521ace1c8fa6854c7eaf5cb2849ee45a331bdd7ff",
+    "contracts/survey/metadata.json": "e44631f6520997148f35307eebcaf9d037851d940d8002adf8def4045e61bad8",
+    "docker/init.sh": "ec0cc910484b80ad27b96b0a33f1da5547978962402497793aa32bca8d03fe33",
+    "migrations/001_replay.sql": "cdabf14b8f31e85eea05874f39e10d4e1a907a9896ba4de6f183b44fbe92435b",
+    "migrations/002_survey.sql": "9ff37f148993ea0557eba6c24bca7e7d78cf42f3abd8858d1bea8f56bb850adc",
     "scripts/replay_cache.py": "c8ed80568a1d2f3264e1cf2e6c818fb85475ddbf11e57988012905fe97ea3a09",
     "scripts/verify_runtime.py": "935f04e46ad8b42e96ec047feddeccbb5922705b6fdccb10275b25bd76c5f72b",
-    "migrations/001_replay.sql": "cdabf14b8f31e85eea05874f39e10d4e1a907a9896ba4de6f183b44fbe92435b",
-    "src/runtime.rs": "4697a8ea2dfbf279fdeaeedb17758f0a874cfd4ecaaf1bdef5226cea05864ee7"
+    "src/main.rs": "658d3adf9a52a41b0711a6ed614c471d50c02c76cd3607f3fea9b5f651707303",
+    "src/planner.rs": "7f05d13368f675151ae1aaf61332201bed015554c87af3b9f24cf549fdd45c21",
+    "src/runtime.rs": "4697a8ea2dfbf279fdeaeedb17758f0a874cfd4ecaaf1bdef5226cea05864ee7",
+    "src/survey.rs": "4a7133491dc1358c988d39c4a60f0c08aac2d3dbc7ff923343cf99ee58e70ed2"
   },
-  "api_image_id": "sha256:6505ca0501892336026200a93d132b82ea9a21ab7d84ba1c9abcb7c3e3eede31",
-  "observed_at": "2026-12-06T10:43:42.907621+00:00",
+  "api_image_id": "sha256:15df3537357f67dd923c2c9ec8dbfa49f5435e46c7e9ebd9b39a6fb8df7829c3",
   "request_trace": {
-    "file": "artifacts/runtime/3b339c4-api.log",
-    "sha256": "7c39bb811659b516791dbf80feba19b3c61fe8350e98810773308984e672c1cb"
+    "file": "artifacts/runtime/4ca319b-api.log",
+    "sha256": "f2de9222d5ca511744be9461f8cc8dee676ea2fdc6758cef9e6948b7d2937a3c"
   }
 }
