@@ -211,6 +211,14 @@ full SDA compatibility without evidence.
 expression that GoSQLX rejects. Neither parser translates semantics or enforces
 query safety; PostgreSQL/PostGIS parity and resource containment remain gates.
 
+## Readiness process on Linux
+
+The installed `soil-data-access --healthcheck` uses one task, including on hosts
+with many CPUs. Its three-second loopback probe checks the active release through
+the same metadata and database path as a client. An unavailable or mismatched
+release must still fail. The server must leave room under the shipped 128-task
+limit for probes, database hostname resolution, and the eight admitted operations.
+
 ## Service contract
 
 Retain `GET /v1/metadata`, `POST /Tabular/post.rest` and legacy SSURGO and STATSGO2 clients unchanged. Use the following contract for the new SSURGO producer. RS2 owns publication in soil-data-access. Do not infer support from a successful legacy query.
